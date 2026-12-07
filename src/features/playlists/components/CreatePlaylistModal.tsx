@@ -123,7 +123,7 @@ export function CreatePlaylistModal({ open, onClose, trackSlug }: Props) {
           disabled={loading || !title.trim()}
           sx={{
             background: cssVars.accentElectric,
-            color: cssVars.textInverse,
+            color: cssVars.onAccent,
             fontWeight: 600,
             borderRadius: `${radii.md}px`,
             '&:hover': { background: cssVars.accentCyan },

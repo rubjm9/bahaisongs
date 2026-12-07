@@ -44,7 +44,8 @@
     "createPlaylist": "Playlist erstellen",
     "viewAllPlaylists": "Alle anzeigen",
     "collapseMenu": "Menü einklappen",
-    "expandMenu": "Menü ausklappen"
+    "expandMenu": "Menü ausklappen",
+    "search": "Suchen"
   },
   "home": {
     "heroEyebrow": "Bahá'í-Musik · Texte · Akkorde",
@@ -52,7 +53,8 @@
     "heroSubtitle": "Finde das Lied, das du suchst, und teile es mit deiner Gruppe zum Singen oder Spielen, oder höre es an, um den Ablauf zu lernen. Fehlt ein Lied? Schick es uns, damit wir den Katalog erweitern.",
     "cta": "Katalog erkunden",
     "ctaSuggest": "Lied vorschlagen",
-    "heroStatLabel": "Lieder verfügbar"
+    "heroStatLabel": "Lieder verfügbar",
+    "heroSearch": "Welches Lied möchtest du singen?"
   },
   "sections": {
     "catalogSize": "{count} Lieder im Katalog",
@@ -101,7 +103,9 @@
     "noAudioHint": "Dieses Lied hat noch kein Audio im Katalog.",
     "playReady": "Dieses Lied abspielen",
     "playReadyHint": "Tippen zum Anhören. Die Steuerung erscheint unten im Player.",
-    "lyricsTitle": "Text"
+    "lyricsTitle": "Text",
+    "playShort": "Abspielen",
+    "lyricsOnly": "Nur Text"
   },
   "artist": {
     "eyebrow": "Künstler",
@@ -186,7 +190,13 @@
         "withAudio": "Nur Lieder mit Audiodatei"
       }
     },
-    "loading": "Katalog wird geladen…"
+    "loading": "Katalog wird geladen…",
+    "mobileTrigger": "Lieder, Texte suchen…",
+    "close": "Suche schließen",
+    "recent": "Letzte Suchen",
+    "clearHistory": "Löschen",
+    "browse": "Nach Kategorie stöbern",
+    "clear": "Text löschen"
   },
   "common": {
     "loading": "Laden…",
@@ -194,7 +204,9 @@
     "retry": "Erneut versuchen",
     "previous": "Zurück",
     "next": "Weiter",
-    "skipToContent": "Zum Inhalt springen"
+    "skipToContent": "Zum Inhalt springen",
+    "scrollPrev": "Nach links scrollen",
+    "scrollNext": "Nach rechts scrollen"
   },
   "auth": {
     "signIn": "Anmelden",

@@ -1,7 +1,7 @@
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { Stack, Typography, Box } from '@mui/material';
 import { GradientText } from '@/shared/ui/GradientText';
-import { accent } from '@/shared/theme/tokens';
+import { cssVars } from '@/shared/theme/tokens';
 import { FavoritesClientPage } from '@/features/favorites/components/FavoritesClientPage';
 import { getAllTracks } from '@/server/data/catalog';
 
@@ -24,7 +24,7 @@ export default async function FavoritesPage({ params }: { params: Params }) {
       <Box>
         <Typography
           sx={{
-            color: accent.cyan,
+            color: cssVars.accentInk,
             fontSize: '0.7rem',
             fontWeight: 700,
             letterSpacing: '0.18em',

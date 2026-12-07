@@ -6,11 +6,13 @@ import { mergeSx } from './sx';
 
 interface GradientTextProps extends BoxProps {
   /** Predefined gradient or a custom one. */
-  variant?: 'aurora' | 'cyan' | 'indigo' | 'cool';
+  variant?: 'aurora' | 'cyan' | 'indigo' | 'cool' | 'electric';
 }
 
 const variantGradients: Record<NonNullable<GradientTextProps['variant']>, string> = {
-  aurora: `linear-gradient(135deg, ${cssVars.textPrimary} 0%, ${accent.cyan} 100%)`,
+  aurora: `linear-gradient(135deg, ${cssVars.textPrimary} 0%, ${cssVars.accentInk} 100%)`,
+  /** Brand electric blue — legible in both themes (deeper stops in light mode). */
+  electric: 'var(--bs-ink-gradient)',
   cyan: `linear-gradient(120deg, ${accent.glow} 0%, ${accent.cyan} 100%)`,
   indigo: `linear-gradient(135deg, ${accent.indigo} 0%, ${accent.electric} 100%)`,
   cool: `linear-gradient(180deg, ${cssVars.textPrimary} 0%, ${cssVars.textMuted} 100%)`,

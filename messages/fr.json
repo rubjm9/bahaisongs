@@ -44,7 +44,8 @@
     "createPlaylist": "Créer une playlist",
     "viewAllPlaylists": "Voir tout",
     "collapseMenu": "Réduire le menu",
-    "expandMenu": "Développer le menu"
+    "expandMenu": "Développer le menu",
+    "search": "Rechercher"
   },
   "home": {
     "heroEyebrow": "Musique bahá'íe · Paroles · Accords",
@@ -52,7 +53,8 @@
     "heroSubtitle": "Trouvez la chanson que vous cherchez et partagez-la avec votre groupe pour chanter ou jouer ensemble, ou écoutez-la pour savoir comment elle va. Une chanson manque ? Envoyez-la-nous pour enrichir le catalogue.",
     "cta": "Explorer le catalogue",
     "ctaSuggest": "Suggérer une chanson",
-    "heroStatLabel": "chansons disponibles"
+    "heroStatLabel": "chansons disponibles",
+    "heroSearch": "Quel chant voulez-vous chanter ?"
   },
   "sections": {
     "catalogSize": "{count} chansons dans le catalogue",
@@ -101,7 +103,9 @@
     "noAudioHint": "Cette chanson n'a pas encore d'audio dans le catalogue.",
     "playReady": "Lire cette chanson",
     "playReadyHint": "Appuyez pour écouter. Les commandes apparaissent dans le lecteur en bas.",
-    "lyricsTitle": "Paroles"
+    "lyricsTitle": "Paroles",
+    "playShort": "Écouter",
+    "lyricsOnly": "Paroles seules"
   },
   "artist": {
     "eyebrow": "Artiste",
@@ -186,7 +190,13 @@
         "withAudio": "Uniquement les chansons avec fichier audio"
       }
     },
-    "loading": "Chargement du catalogue…"
+    "loading": "Chargement du catalogue…",
+    "mobileTrigger": "Chercher chants, paroles…",
+    "close": "Fermer la recherche",
+    "recent": "Recherches récentes",
+    "clearHistory": "Effacer",
+    "browse": "Parcourir par catégorie",
+    "clear": "Effacer le texte"
   },
   "common": {
     "loading": "Chargement…",
@@ -194,7 +204,9 @@
     "retry": "Réessayer",
     "previous": "Précédent",
     "next": "Suivant",
-    "skipToContent": "Aller au contenu"
+    "skipToContent": "Aller au contenu",
+    "scrollPrev": "Défiler vers la gauche",
+    "scrollNext": "Défiler vers la droite"
   },
   "auth": {
     "signIn": "Connexion",

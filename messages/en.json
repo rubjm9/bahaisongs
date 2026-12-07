@@ -44,7 +44,8 @@
     "createPlaylist": "Create playlist",
     "viewAllPlaylists": "View all",
     "collapseMenu": "Collapse menu",
-    "expandMenu": "Expand menu"
+    "expandMenu": "Expand menu",
+    "search": "Search"
   },
   "home": {
     "heroEyebrow": "Bahá'í Music · Lyrics · Chords",
@@ -52,7 +53,8 @@
     "heroSubtitle": "Find the song you're looking for and share it with your group to sing or play together, or listen to learn how it goes. Don't see a song we should have? Send it to us so we can grow the catalogue.",
     "cta": "Explore catalogue",
     "ctaSuggest": "Suggest a song",
-    "heroStatLabel": "songs available"
+    "heroStatLabel": "songs available",
+    "heroSearch": "Which song do you want to sing?"
   },
   "sections": {
     "catalogSize": "{count} songs in the catalogue",
@@ -101,7 +103,9 @@
     "noAudioHint": "This song doesn't have audio in the catalogue yet.",
     "playReady": "Play this song",
     "playReadyHint": "Tap to listen. Controls appear in the player at the bottom.",
-    "lyricsTitle": "Lyrics"
+    "lyricsTitle": "Lyrics",
+    "playShort": "Play",
+    "lyricsOnly": "Lyrics only"
   },
   "artist": {
     "eyebrow": "Artist",
@@ -186,7 +190,13 @@
         "withAudio": "Only songs with an audio file to play"
       }
     },
-    "loading": "Loading catalogue…"
+    "loading": "Loading catalogue…",
+    "mobileTrigger": "Search songs, lyrics…",
+    "close": "Close search",
+    "recent": "Recent searches",
+    "clearHistory": "Clear",
+    "browse": "Browse by category",
+    "clear": "Clear text"
   },
   "common": {
     "loading": "Loading…",
@@ -194,7 +204,9 @@
     "retry": "Try again",
     "previous": "Previous",
     "next": "Next",
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "scrollPrev": "Scroll left",
+    "scrollNext": "Scroll right"
   },
   "auth": {
     "signIn": "Sign in",

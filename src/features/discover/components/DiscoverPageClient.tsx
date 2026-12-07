@@ -213,7 +213,7 @@ export function DiscoverPageClient({
                 height: 40,
                 borderRadius: `${radii.sm}px`,
                 background: `${accent.cyan}14`,
-                color: accent.cyan,
+                color: cssVars.accentInk,
                 flexShrink: 0,
               }}
             >
@@ -265,7 +265,7 @@ export function DiscoverPageClient({
                     transition: 'border-color 160ms, color 160ms',
                     '&:hover': {
                       borderColor: cssVars.borderStrong,
-                      color: accent.cyan,
+                      color: cssVars.accentInk,
                     },
                   }}
                 >

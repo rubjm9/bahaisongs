@@ -53,7 +53,7 @@ export function LikeButton({ trackId, trackSlug, size = 20 }: Props) {
             p: 0.5,
             transition: 'color 160ms, transform 160ms',
             '&:hover': {
-              color: accent.cyan,
+              color: cssVars.accentInk,
               background: 'transparent',
               boxShadow: 'none',
               transform: 'translateY(-1px)',

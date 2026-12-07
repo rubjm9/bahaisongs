@@ -9,7 +9,7 @@ import { ListMusic, Plus } from 'lucide-react';
 import { useUser } from '@/features/auth/hooks/useUser';
 import { usePlaylists } from '@/features/playlists/hooks/usePlaylists';
 import { CreatePlaylistModal } from '@/features/playlists/components/CreatePlaylistModal';
-import { cssVars, radii, accent } from '@/shared/theme/tokens';
+import { cssVars, radii } from '@/shared/theme/tokens';
 import type { Locale } from '@/shared/lib/i18n/config';
 import { appPath } from '@/shared/lib/seo/paths';
 
@@ -182,7 +182,7 @@ export function SidebarPlaylists({ collapsed }: Props) {
                   px: 1.5,
                   py: 0.75,
                   fontSize: '0.75rem',
-                  color: accent.cyan,
+                  color: cssVars.accentInk,
                   fontWeight: 500,
                   '&:hover': { textDecoration: 'underline' },
                 }}
@@ -198,8 +198,8 @@ export function SidebarPlaylists({ collapsed }: Props) {
             sx={{
               ...rowSx,
               mt: 0.25,
-              color: accent.cyan,
-              '&:hover': { color: accent.cyan, background: cssVars.hoverSubtle },
+              color: cssVars.accentInk,
+              '&:hover': { color: cssVars.accentInk, background: cssVars.hoverSubtle },
             }}
           >
             <Plus size={15} aria-hidden style={{ flexShrink: 0 }} />

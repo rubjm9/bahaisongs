@@ -1,7 +1,7 @@
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { Stack, Typography, Box } from '@mui/material';
 import { GradientText } from '@/shared/ui/GradientText';
-import { accent } from '@/shared/theme/tokens';
+import { cssVars } from '@/shared/theme/tokens';
 import { PlaylistsClientPage } from '@/features/playlists/components/PlaylistsClientPage';
 
 type Params = Promise<{ locale: string }>;
@@ -16,7 +16,7 @@ export default async function PlaylistsPage({ params }: { params: Params }) {
       <Box>
         <Typography
           sx={{
-            color: accent.cyan,
+            color: cssVars.accentInk,
             fontSize: '0.7rem',
             fontWeight: 700,
             letterSpacing: '0.18em',

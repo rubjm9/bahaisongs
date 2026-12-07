@@ -44,7 +44,8 @@
     "createPlaylist": "Crea playlist",
     "viewAllPlaylists": "Vedi tutte",
     "collapseMenu": "Comprimi menu",
-    "expandMenu": "Espandi menu"
+    "expandMenu": "Espandi menu",
+    "search": "Cerca"
   },
   "home": {
     "heroEyebrow": "Musica bahá'í · Testi · Accordi",
@@ -52,7 +53,8 @@
     "heroSubtitle": "Trova la canzone che cerchi e condividila con il tuo gruppo per cantare o suonare insieme, oppure ascoltala per impararla. Manca una canzone? Inviacela per ampliare il catalogo.",
     "cta": "Esplora il catalogo",
     "ctaSuggest": "Suggerisci una canzone",
-    "heroStatLabel": "canzoni disponibili"
+    "heroStatLabel": "canzoni disponibili",
+    "heroSearch": "Quale canto vuoi cantare?"
   },
   "sections": {
     "catalogSize": "{count} canzoni nel catalogo",
@@ -101,7 +103,9 @@
     "noAudioHint": "Questa canzone non ha ancora audio nel catalogo.",
     "playReady": "Riproduci questa canzone",
     "playReadyHint": "Tocca per ascoltare. I controlli appaiono nel lettore in basso.",
-    "lyricsTitle": "Testo"
+    "lyricsTitle": "Testo",
+    "playShort": "Riproduci",
+    "lyricsOnly": "Solo testo"
   },
   "artist": {
     "eyebrow": "Artista",
@@ -186,7 +190,13 @@
         "withAudio": "Solo canzoni con file audio"
       }
     },
-    "loading": "Caricamento catalogo…"
+    "loading": "Caricamento catalogo…",
+    "mobileTrigger": "Cerca canti, testi…",
+    "close": "Chiudi ricerca",
+    "recent": "Ricerche recenti",
+    "clearHistory": "Cancella",
+    "browse": "Esplora per categoria",
+    "clear": "Cancella testo"
   },
   "common": {
     "loading": "Caricamento…",
@@ -194,7 +204,9 @@
     "retry": "Riprova",
     "previous": "Precedente",
     "next": "Successivo",
-    "skipToContent": "Vai al contenuto"
+    "skipToContent": "Vai al contenuto",
+    "scrollPrev": "Scorri a sinistra",
+    "scrollNext": "Scorri a destra"
   },
   "auth": {
     "signIn": "Accedi",

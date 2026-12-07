@@ -18,7 +18,7 @@ export const GlowButton = forwardRef<HTMLButtonElement, GlowButtonProps>(functio
     tone === 'solid'
       ? {
           background: `linear-gradient(135deg, ${accent.electric} 0%, ${accent.cyan} 100%)`,
-          color: cssVars.textInverse,
+          color: cssVars.onAccent,
           boxShadow: cssVars.shadowGlow,
           '&:hover': {
             background: `linear-gradient(135deg, ${accent.cyan} 0%, ${accent.glow} 100%)`,

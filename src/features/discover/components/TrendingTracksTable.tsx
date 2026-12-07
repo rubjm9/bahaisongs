@@ -6,7 +6,7 @@ import { Box, Stack, Typography } from '@mui/material';
 import { PlayButton } from '@/features/player/components/PlayButton';
 import { TrackLikeSlot } from '@/features/favorites/components/TrackLikeSlot';
 import { toPlayableList } from '@/features/player/lib/playable';
-import { accent, cssVars, radii } from '@/shared/theme/tokens';
+import { cssVars, radii } from '@/shared/theme/tokens';
 import type { Locale } from '@/shared/lib/i18n/config';
 import { trackPath } from '@/shared/lib/seo/paths';
 import type { TrendingTrack } from '@/server/data/catalog';
@@ -32,7 +32,7 @@ export function TrendingTracksTable({ tracks }: Props) {
       <Box sx={{ mb: 2 }}>
         <Typography
           sx={{
-            color: accent.cyan,
+            color: cssVars.accentInk,
             textTransform: 'uppercase',
             fontSize: '0.65rem',
             fontWeight: 700,

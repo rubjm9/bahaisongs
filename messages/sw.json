@@ -44,7 +44,8 @@
     "createPlaylist": "Unda orodha",
     "viewAllPlaylists": "Tazama zote",
     "collapseMenu": "Kunja menyu",
-    "expandMenu": "Panua menyu"
+    "expandMenu": "Panua menyu",
+    "search": "Tafuta"
   },
   "home": {
     "heroEyebrow": "Muziki wa Bahá'í · Maneno · Kodi",
@@ -52,7 +53,8 @@
     "heroSubtitle": "Tafuta wimbo unaoutaka na ushiriki na kikundi chako ili kuimba au kucheza pamoja, au sikiliza ili ujifunze. Haukuona wimbo? Tutumie ili tupanue katalogi.",
     "cta": "Tazama katalogi",
     "ctaSuggest": "Pendekeza wimbo",
-    "heroStatLabel": "nyimbo zinapatikana"
+    "heroStatLabel": "nyimbo zinapatikana",
+    "heroSearch": "Unataka kuimba wimbo gani?"
   },
   "sections": {
     "catalogSize": "Nyimbo {count} katika katalogi",
@@ -101,7 +103,9 @@
     "noAudioHint": "Wimbo huu bado hauna sauti katika katalogi.",
     "playReady": "Cheza wimbo huu",
     "playReadyHint": "Gusa ili kusikiliza. Vidhibiti vinaonekana kwenye kichezaji chini.",
-    "lyricsTitle": "Maneno"
+    "lyricsTitle": "Maneno",
+    "playShort": "Cheza",
+    "lyricsOnly": "Maneno tu"
   },
   "artist": {
     "eyebrow": "Msanii",
@@ -186,7 +190,13 @@
         "withAudio": "Nyimbo zenye faili ya sauti tu"
       }
     },
-    "loading": "Inapakia katalogi…"
+    "loading": "Inapakia katalogi…",
+    "mobileTrigger": "Tafuta nyimbo, maneno…",
+    "close": "Funga utafutaji",
+    "recent": "Utafutaji wa hivi karibuni",
+    "clearHistory": "Futa",
+    "browse": "Vinjari kwa kategoria",
+    "clear": "Futa maandishi"
   },
   "common": {
     "loading": "Inapakia…",
@@ -194,7 +204,9 @@
     "retry": "Jaribu tena",
     "previous": "Iliyopita",
     "next": "Inayofuata",
-    "skipToContent": "Ruka kwenda maudhui"
+    "skipToContent": "Ruka kwenda maudhui",
+    "scrollPrev": "Sogeza kushoto",
+    "scrollNext": "Sogeza kulia"
   },
   "auth": {
     "signIn": "Ingia",

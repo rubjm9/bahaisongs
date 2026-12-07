@@ -43,7 +43,7 @@ function sectionTitle(text: string) {
   return (
     <Typography
       sx={{
-        color: accent.cyan,
+        color: cssVars.accentInk,
         fontSize: '0.7rem',
         fontWeight: 700,
         letterSpacing: '0.16em',
@@ -511,7 +511,7 @@ export function SuggestForm({ locale, categorySlugs, artistNames }: Props) {
                     {t('mp3Hint')}
                   </Typography>
                   {mp3File && (
-                    <Typography variant="caption" sx={{ display: 'block', mt: 1.5, color: accent.cyan }}>
+                    <Typography variant="caption" sx={{ display: 'block', mt: 1.5, color: cssVars.accentInk }}>
                       {mp3File.name}
                       {uploadPath ? ` — ${t('mp3Ready')}` : ''}
                     </Typography>

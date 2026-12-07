@@ -82,6 +82,10 @@
     --bs-text-primary: #e6f0ff;
     --bs-text-muted: #8aa1c4;
     --bs-text-inverse: #050b1a;
+    --bs-accent-ink: #4fd1ff;
+    --bs-accent-fill: #1e90ff;
+    --bs-ink-gradient: linear-gradient(100deg, #6ea8fe 0%, #1e90ff 42%, #4fd1ff 100%);
+    --bs-grain-opacity: 0.06;
     --bs-border-subtle: rgba(110, 168, 254, 0.12);
     --bs-border-strong: rgba(110, 168, 254, 0.24);
     --bs-topbar-fade: linear-gradient(
@@ -109,8 +113,12 @@
     --bs-bg-elevated: #ffffff;
     --bs-bg-glass: rgba(255, 255, 255, 0.72);
     --bs-text-primary: #0d1f3c;
-    --bs-text-muted: #5a7399;
+    --bs-text-muted: #4d6890;
     --bs-text-inverse: #ffffff;
+    --bs-accent-ink: #0b6bcb;
+    --bs-accent-fill: #1e90ff;
+    --bs-ink-gradient: linear-gradient(100deg, #0b6bcb 0%, #1e74e8 50%, #0a58b0 100%);
+    --bs-grain-opacity: 0.035;
     --bs-border-subtle: rgba(30, 144, 255, 0.14);
     --bs-border-strong: rgba(30, 144, 255, 0.26);
     --bs-topbar-fade: linear-gradient(
@@ -140,8 +148,42 @@
     --bs-accent-cyan: #4fd1ff;
     --bs-accent-glow: #6ea8fe;
     --bs-accent-indigo: #6366f1;
+    --bs-on-accent: #04101f;
     --bs-blur-md: 16px;
     --bs-radius-lg: 20px;
+  }
+
+  /* Clear keyboard focus everywhere (mouse clicks stay clean). */
+  :where(a, button, [role='button'], [tabindex]:not(input):not(textarea), summary):focus-visible {
+    outline: 2px solid var(--bs-accent-ink);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-padding-top: 88px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 
   @keyframes bs-spin {

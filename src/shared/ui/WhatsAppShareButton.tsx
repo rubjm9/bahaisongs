@@ -17,15 +17,20 @@ function WhatsAppIcon() {
 }
 
 /** Speech bubble with a small fixed-size tail (does not stretch with text width). */
-function ShareSpeechBubble({ children }: { children: ReactNode }) {
+function ShareSpeechBubble({ children, visible }: { children: ReactNode; visible: boolean }) {
   return (
     <Box
+      aria-hidden={!visible}
       sx={{
-        display: 'inline-flex',
+        // Never on phones: it covered lyrics and controls. Desktop only, transient.
+        display: { xs: 'none', md: 'inline-flex' },
         alignItems: 'center',
-        maxWidth: { xs: 176, sm: 260 },
+        maxWidth: 260,
         minWidth: 0,
-        pointerEvents: 'auto',
+        pointerEvents: 'none',
+        opacity: visible ? 1 : 0,
+        transform: visible ? 'translateX(0)' : 'translateX(8px)',
+        transition: 'opacity 260ms ease, transform 260ms cubic-bezier(0.19, 1, 0.22, 1)',
         filter: `drop-shadow(0 2px 10px ${accent.cyan}16)`,
       }}
     >
@@ -36,7 +41,7 @@ function ShareSpeechBubble({ children }: { children: ReactNode }) {
           m: 0,
           px: 1.5,
           py: 1,
-          fontSize: { xs: '0.75rem', sm: '0.8125rem' },
+          fontSize: '0.8125rem',
           fontWeight: 500,
           lineHeight: 1.35,
           color: cssVars.textPrimary,
@@ -73,9 +78,15 @@ export function WhatsAppShareButton() {
   const t = useTranslations('share');
   const pathname = usePathname();
   const [pageUrl, setPageUrl] = useState('');
+  const [hintVisible, setHintVisible] = useState(false);
+  const [hovered, setHovered] = useState(false);
 
   useEffect(() => {
     setPageUrl(window.location.href);
+    // Briefly introduce the action on each page, then get out of the way.
+    setHintVisible(true);
+    const id = window.setTimeout(() => setHintVisible(false), 5000);
+    return () => window.clearTimeout(id);
   }, [pathname]);
 
   const whatsappHref = useMemo(() => {
@@ -85,6 +96,11 @@ export function WhatsAppShareButton() {
   }, [pageUrl]);
 
   if (!whatsappHref) return null;
+  // On phones a floating button over every page competes with content and
+  // controls; it stays on song pages (the thing people share) and everywhere on desktop.
+  const isHome = pathname === '/' || /^\/[a-z]{2}\/?$/.test(pathname);
+  const isAppSection = /^\/(?:[a-z]{2}\/)?(discover|library|search|category|artist|playlist|playlists|public-playlists|favorites|suggest|present)(\/|$)/.test(pathname);
+  const mobileVisible = !isHome && !isAppSection;
 
   return (
     <Box
@@ -95,17 +111,17 @@ export function WhatsAppShareButton() {
       dir="ltr"
       sx={{
         position: 'fixed',
+        display: { xs: mobileVisible ? 'flex' : 'none', md: 'flex' },
         insetInlineEnd: { xs: 12, md: 20 },
         bottom: { xs: MOBILE_WHATSAPP_BOTTOM, md: 132 },
         zIndex: 7,
-        display: 'flex',
         flexDirection: 'row',
         alignItems: 'center',
         gap: 0.5,
         pointerEvents: 'none',
       }}
     >
-      <ShareSpeechBubble>{t('hint')}</ShareSpeechBubble>
+      <ShareSpeechBubble visible={hintVisible || hovered}>{t('hint')}</ShareSpeechBubble>
 
       <IconButton
         component="a"
@@ -113,6 +129,11 @@ export function WhatsAppShareButton() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label={t('ariaLabel')}
+        title={t('hint')}
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        onFocus={() => setHovered(true)}
+        onBlur={() => setHovered(false)}
         onClick={() => {
           track('share', {
             method: 'whatsapp',
@@ -121,8 +142,8 @@ export function WhatsAppShareButton() {
         }}
         sx={{
           pointerEvents: 'auto',
-          width: 52,
-          height: 52,
+          width: { xs: 48, md: 52 },
+          height: { xs: 48, md: 52 },
           flexShrink: 0,
           color: '#fff',
           background: `linear-gradient(135deg, ${accent.electric} 0%, ${accent.cyan} 55%, #25D366 100%)`,

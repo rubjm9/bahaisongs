@@ -73,7 +73,7 @@ export const semanticLight = {
   },
   text: {
     primary: '#0D1F3C',
-    muted: '#5A7399',
+    muted: '#4D6890',
     inverse: '#FFFFFF',
   },
   border: {
@@ -159,6 +159,12 @@ export const cssVars = {
   accentCyan: 'var(--bs-accent-cyan)',
   accentGlow: 'var(--bs-accent-glow)',
   accentIndigo: 'var(--bs-accent-indigo)',
+  /** Accent for TEXT and small icons: cyan on dark, deep electric on light (AA in both). */
+  accentInk: 'var(--bs-accent-ink)',
+  /** Foreground on top of electric/cyan accent fills (buttons, play discs). */
+  onAccent: 'var(--bs-on-accent)',
+  /** Solid electric used for primary fills (slightly deeper in light mode). */
+  accentFill: 'var(--bs-accent-fill)',
   hoverSubtle: 'var(--bs-hover-subtle)',
   selectionBg: 'var(--bs-selection-bg)',
   selectionFg: 'var(--bs-selection-fg)',
