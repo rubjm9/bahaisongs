@@ -239,7 +239,8 @@ export function MobileSearchSheet() {
                         display: 'flex',
                         alignItems: 'flex-end',
                         borderRadius: `${radii.lg}px`,
-                        border: `1px solid ${cssVars.borderSubtle}`,
+                        border: `1px solid ${cssVars.borderStrong}`,
+                        boxShadow: cssVars.shadowCard,
                         background: `linear-gradient(140deg, ${
                           [accent.electric, accent.indigo, accent.cyan, accent.glow, accent.electric][i]
                         }33 0%, ${cssVars.bgElevated} 75%)`,

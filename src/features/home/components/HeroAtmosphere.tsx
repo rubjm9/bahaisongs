@@ -104,8 +104,9 @@ export function HeroAtmosphere({
         sx={{
           position: 'absolute',
           zIndex: -1,
-          top: { xs: -150, md: -200 },
-          insetInlineEnd: { xs: -200, md: -160 },
+          top: { xs: -190, md: -200 },
+          insetInlineEnd: { xs: -220, md: -160 },
+          '@media (max-width: 899.95px)': { '& .bs-hero-dots': { display: 'none' } },
           width: { xs: 440, md: 720 },
           aspectRatio: '1',
           pointerEvents: 'none',
@@ -142,9 +143,12 @@ export function HeroAtmosphere({
               strokeDasharray={i % 2 ? '2 6' : undefined}
             />
           ))}
-          <circle cx="200" cy="10" r="4" fill={accent.cyan} />
-          <circle cx="350" cy="200" r="3" fill={accent.electric} />
-          <circle cx="124" cy="200" r="2.5" fill={accent.glow} />
+          {/* Orbiting dots: desktop only — on phones they crossed the eyebrow text. */}
+          <g className="bs-hero-dots">
+            <circle cx="200" cy="10" r="4" fill={accent.cyan} />
+            <circle cx="350" cy="200" r="3" fill={accent.electric} />
+            <circle cx="124" cy="200" r="2.5" fill={accent.glow} />
+          </g>
         </Box>
       </Box>
 
