@@ -44,7 +44,8 @@
     "createPlaylist": "创建歌单",
     "viewAllPlaylists": "查看全部",
     "collapseMenu": "收起菜单",
-    "expandMenu": "展开菜单"
+    "expandMenu": "展开菜单",
+    "search": "搜索"
   },
   "home": {
     "heroEyebrow": "巴哈伊音乐 · 歌词 · 和弦",
@@ -52,7 +53,8 @@
     "heroSubtitle": "找到你想要的歌曲，分享给小组一起唱或演奏，也可以聆听学唱。没找到某首歌？发送给我们以扩充曲库。",
     "cta": "浏览曲库",
     "ctaSuggest": "推荐歌曲",
-    "heroStatLabel": "首歌曲可用"
+    "heroStatLabel": "首歌曲可用",
+    "heroSearch": "你想唱哪首歌？"
   },
   "sections": {
     "catalogSize": "曲库中有 {count} 首歌曲",
@@ -101,7 +103,9 @@
     "noAudioHint": "此歌曲在曲库中暂无音频。",
     "playReady": "播放此歌曲",
     "playReadyHint": "点击收听。控制面板出现在底部播放器中。",
-    "lyricsTitle": "歌词"
+    "lyricsTitle": "歌词",
+    "playShort": "播放",
+    "lyricsOnly": "仅歌词"
   },
   "artist": {
     "eyebrow": "艺术家",
@@ -186,7 +190,13 @@
         "withAudio": "仅显示有音频文件的歌曲"
       }
     },
-    "loading": "正在加载曲库…"
+    "loading": "正在加载曲库…",
+    "mobileTrigger": "搜索歌曲、歌词…",
+    "close": "关闭搜索",
+    "recent": "最近搜索",
+    "clearHistory": "清除",
+    "browse": "按类别浏览",
+    "clear": "清除文本"
   },
   "common": {
     "loading": "加载中…",
@@ -194,7 +204,9 @@
     "retry": "重试",
     "previous": "上一页",
     "next": "下一页",
-    "skipToContent": "跳至内容"
+    "skipToContent": "跳至内容",
+    "scrollPrev": "向左滚动",
+    "scrollNext": "向右滚动"
   },
   "auth": {
     "signIn": "登录",

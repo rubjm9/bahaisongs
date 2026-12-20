@@ -9,6 +9,7 @@ import { AtmosphereBackground } from './AtmosphereBackground';
 import { PlayerBar } from '@/features/player/components/PlayerBar';
 import { MobileBottomNav } from './MobileBottomNav';
 import { WhatsAppShareButton } from './WhatsAppShareButton';
+import { MobileSearchSheet } from '@/features/catalog/components/MobileSearchSheet';
 import { cssVars, accent } from '@/shared/theme/tokens';
 import { useSidebarCollapsed } from '@/shared/hooks/useSidebarCollapsed';
 import { AuthPrefetch } from '@/features/auth/components/AuthPrefetch';
@@ -95,9 +96,12 @@ export function AppShell({ children }: Props) {
           sx={{
             flex: 1,
             paddingX: { xs: 2, md: 4 },
-            paddingY: { xs: 3, md: 5 },
+            paddingTop: { xs: 2.5, md: 5 },
+            paddingBottom: { xs: 3, md: 5 },
             color: cssVars.textPrimary,
             position: 'relative',
+            // Decorative bleeds (hero orb) must never cause sideways scroll.
+            overflowX: 'clip',
           }}
         >
           {children}
@@ -107,6 +111,7 @@ export function AppShell({ children }: Props) {
       <PlayerBar />
       <MobileBottomNav />
       <WhatsAppShareButton />
+      <MobileSearchSheet />
     </Box>
     </>
   );

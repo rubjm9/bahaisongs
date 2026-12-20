@@ -82,7 +82,7 @@ export function CookieConsent() {
             sx={{
               alignSelf: 'flex-start',
               background: cssVars.accentElectric,
-              color: cssVars.textInverse,
+              color: cssVars.onAccent,
               fontWeight: 600,
               borderRadius: `${radii.md}px`,
               textTransform: 'none',

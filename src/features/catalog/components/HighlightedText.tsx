@@ -2,7 +2,7 @@
 
 import { Fragment } from 'react';
 import { Box } from '@mui/material';
-import { accent } from '@/shared/theme/tokens';
+import { cssVars } from '@/shared/theme/tokens';
 
 interface Props {
   text: string;
@@ -37,7 +37,7 @@ export function HighlightedText({ text, ranges }: Props) {
               component="mark"
               sx={{
                 background: 'transparent',
-                color: accent.cyan,
+                color: cssVars.accentInk,
                 fontWeight: 600,
               }}
             >

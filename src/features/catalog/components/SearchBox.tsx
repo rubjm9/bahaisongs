@@ -92,7 +92,7 @@ export const SearchBox = forwardRef<SearchBoxHandle, Props>(function SearchBox(
         display: 'flex',
         alignItems: 'center',
         gap: 1.25,
-        height: 40,
+        height: 44,
         paddingX: 2,
         background: cssVars.bgGlass,
         border: `1px solid ${cssVars.borderSubtle}`,
@@ -100,7 +100,7 @@ export const SearchBox = forwardRef<SearchBoxHandle, Props>(function SearchBox(
         backdropFilter: 'blur(16px)',
         WebkitBackdropFilter: 'blur(16px)',
         color: cssVars.textMuted,
-        minWidth: { xs: 160, sm: 240, md: 360 },
+        width: '100%',
         transition: 'border-color 160ms, box-shadow 160ms',
         '&:focus-within': {
           borderColor: cssVars.borderStrong,
@@ -128,7 +128,9 @@ export const SearchBox = forwardRef<SearchBoxHandle, Props>(function SearchBox(
         sx={{
           flex: 1,
           color: cssVars.textPrimary,
-          fontSize: '0.9rem',
+          // 16px+ avoids the iOS focus zoom.
+          fontSize: '1rem',
+          '& input': { textOverflow: 'ellipsis' },
           '& ::placeholder': { color: cssVars.textMuted, opacity: 1 },
           // Hide the browser's native "x" on search inputs — we render our own.
           '& input[type=search]::-webkit-search-cancel-button': { display: 'none' },

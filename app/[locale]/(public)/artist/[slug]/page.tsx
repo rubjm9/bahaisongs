@@ -11,7 +11,7 @@ import { appPath } from '@/shared/lib/seo/paths';
 import { languagesAlternates } from '@/shared/lib/seo/hreflang';
 import { SITE_URL } from '@/shared/lib/seo/site';
 import { ArtistJsonLd, BreadcrumbJsonLd } from '@/shared/lib/seo/JsonLd';
-import { accent, cssVars } from '@/shared/theme/tokens';
+import { cssVars } from '@/shared/theme/tokens';
 
 // Phase 3 ships a single canonical artist; future phases will join this against
 // the `artists` table in Postgres for real bios and avatars.
@@ -92,7 +92,7 @@ export default async function ArtistPage({ params }: { params: Params }) {
         <Box sx={{ minWidth: 0, flex: 1 }}>
           <Typography
             sx={{
-              color: accent.cyan,
+              color: cssVars.accentInk,
               fontSize: '0.7rem',
               fontWeight: 700,
               letterSpacing: '0.18em',

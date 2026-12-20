@@ -5,7 +5,7 @@ import type { Locale } from '@/shared/lib/i18n/config';
 import { knownCategorySlugs } from '@/features/catalog/lib/category-labels';
 import { getActiveCategorySlugs, getArtistNames } from '@/server/data/catalog';
 import { GradientText } from '@/shared/ui/GradientText';
-import { accent, cssVars } from '@/shared/theme/tokens';
+import { cssVars } from '@/shared/theme/tokens';
 import { SuggestForm } from '@/features/suggestions/components/SuggestForm';
 
 type Params = Promise<{ locale: string }>;
@@ -33,7 +33,7 @@ export default async function SuggestPage({ params }: { params: Params }) {
       <Box>
         <Typography
           sx={{
-            color: accent.cyan,
+            color: cssVars.accentInk,
             fontSize: '0.7rem',
             fontWeight: 700,
             letterSpacing: '0.18em',

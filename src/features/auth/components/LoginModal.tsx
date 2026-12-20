@@ -351,7 +351,7 @@ export function LoginModal({ open, onClose }: Props) {
                   fullWidth
                   sx={{
                     background: cssVars.accentElectric,
-                    color: cssVars.textInverse,
+                    color: cssVars.onAccent,
                     fontWeight: 600,
                     borderRadius: `${radii.md}px`,
                     '&:hover': { background: cssVars.accentCyan },
@@ -409,7 +409,7 @@ export function LoginModal({ open, onClose }: Props) {
                   fullWidth
                   sx={{
                     background: cssVars.accentElectric,
-                    color: cssVars.textInverse,
+                    color: cssVars.onAccent,
                     fontWeight: 600,
                     borderRadius: `${radii.md}px`,
                     '&:hover': { background: cssVars.accentCyan },

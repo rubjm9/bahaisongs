@@ -2,8 +2,9 @@ import Link from 'next/link';
 import { Box, Stack, Typography } from '@mui/material';
 import { ArrowRight } from 'lucide-react';
 import { TrackCard } from './TrackCard';
+import { ShelfScroller } from './ShelfScroller';
 import { toPlayableList } from '@/features/player/lib/playable';
-import { accent, cssVars } from '@/shared/theme/tokens';
+import { cssVars } from '@/shared/theme/tokens';
 import type { Locale } from '@/shared/lib/i18n/config';
 import type { CatalogTrack } from '@/server/data/catalog';
 
@@ -35,7 +36,7 @@ export function TrackSection({
   const queue = toPlayableList(tracks);
 
   return (
-    <Box component="section" sx={{ width: '100%' }}>
+    <Box component="section" data-reveal sx={{ width: '100%' }}>
       <Stack
         direction="row"
         sx={{ alignItems: 'flex-end', justifyContent: 'space-between', gap: 2, mb: 2 }}
@@ -44,7 +45,7 @@ export function TrackSection({
           {eyebrow ? (
             <Typography
               sx={{
-                color: accent.cyan,
+                color: cssVars.accentInk,
                 textTransform: 'uppercase',
                 fontSize: '0.65rem',
                 fontWeight: 700,
@@ -56,13 +57,18 @@ export function TrackSection({
             </Typography>
           ) : null}
           <Typography
-            variant="h3"
-            sx={{ fontWeight: 700, fontSize: { xs: '1.4rem', md: '1.75rem' } }}
+            variant="h2"
+            sx={{
+              fontWeight: 700,
+              fontSize: { xs: '1.5rem', md: '2rem' },
+              lineHeight: 1.1,
+              letterSpacing: '-0.02em',
+            }}
           >
             {title}
           </Typography>
           {description ? (
-            <Typography sx={{ color: cssVars.textMuted, fontSize: '0.85rem', mt: 0.5 }}>
+            <Typography sx={{ color: cssVars.textMuted, fontSize: { xs: '0.9rem', md: '0.95rem' }, mt: 0.75 }}>
               {description}
             </Typography>
           ) : null}
@@ -75,43 +81,26 @@ export function TrackSection({
               spacing={0.5}
               sx={{
                 alignItems: 'center',
-                color: cssVars.textMuted,
+                minHeight: 40,
+                px: 1.75,
+                borderRadius: 999,
+                border: `1px solid ${cssVars.borderSubtle}`,
+                color: cssVars.textPrimary,
                 fontSize: '0.85rem',
-                fontWeight: 500,
-                transition: 'color 160ms',
-                '&:hover': { color: cssVars.textPrimary },
+                fontWeight: 600,
+                whiteSpace: 'nowrap',
+                transition: 'border-color 160ms, background-color 160ms',
+                '&:hover': { borderColor: cssVars.borderStrong, background: cssVars.hoverSubtle },
               }}
             >
               <span>{seeAllLabel}</span>
-              <ArrowRight size={14} />
+              <ArrowRight size={14} className="bs-flip-rtl" />
             </Stack>
           </Link>
         ) : null}
       </Stack>
 
-      <Box
-        sx={{
-          display: 'grid',
-          gridTemplateRows: 'repeat(2, auto)',
-          gridAutoFlow: 'column',
-          gridAutoColumns: 'minmax(240px, 280px)',
-          gap: 2,
-          overflowX: 'auto',
-          scrollSnapType: 'x mandatory',
-          scrollbarWidth: 'none',
-          '&::-webkit-scrollbar': { display: 'none' },
-          // Room for card hover lift + box-shadow; overflow-x otherwise clips them.
-          mx: -2,
-          px: 2,
-          mt: -1,
-          pt: 1,
-          mb: -2.5,
-          pb: 3,
-          '& > *': {
-            scrollSnapAlign: 'start',
-          },
-        }}
-      >
+      <ShelfScroller label={title}>
         {tracks.map((t, idx) => (
           <TrackCard
             key={t.slug}
@@ -125,7 +114,7 @@ export function TrackSection({
             queueIndex={idx}
           />
         ))}
-      </Box>
+      </ShelfScroller>
     </Box>
   );
 }

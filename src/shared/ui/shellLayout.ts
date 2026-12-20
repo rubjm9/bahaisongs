@@ -5,10 +5,10 @@ export const SIDEBAR_WIDTH_COLLAPSED = 72;
 export const SIDEBAR_COLLAPSED_STORAGE_KEY = 'bahaisongs:sidebar-collapsed';
 
 /** Mobile bottom nav height (fixed, always visible on mobile). */
-export const MOBILE_NAV_HEIGHT = '56px';
+export const MOBILE_NAV_HEIGHT = '64px';
 
 /** Mobile player bar height (floats above the nav bar when a track is playing). */
-export const MOBILE_PLAYER_HEIGHT = '120px';
+export const MOBILE_PLAYER_HEIGHT = '64px';
 
 /** Fixed bottom chrome constants. */
 export const SHELL_LAYOUT_VARS = {

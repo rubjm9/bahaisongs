@@ -74,7 +74,7 @@ export function LibraryHubClient({ allTracks }: Props) {
           {tAuth('signIn')}
         </Button>
         <Link href={appPath(locale, 'discover')} style={{ textDecoration: 'none' }}>
-          <Typography sx={{ fontSize: '0.85rem', color: accent.cyan, mt: 1 }}>
+          <Typography sx={{ fontSize: '0.85rem', color: cssVars.accentInk, mt: 1 }}>
             {t('exploreCatalog')}
           </Typography>
         </Link>
@@ -93,13 +93,13 @@ export function LibraryHubClient({ allTracks }: Props) {
           id="library-favorites-heading"
           sx={{ mb: 2 }}
         >
-          <Heart size={18} style={{ color: accent.cyan }} aria-hidden />
+          <Heart size={18} style={{ color: cssVars.accentInk }} aria-hidden />
           <Typography variant="h6" sx={{ fontWeight: 600, color: cssVars.textPrimary }}>
             {tAuth('favorites')}
           </Typography>
           <Box sx={{ flex: 1 }} />
           <Link href={appPath(locale, 'favorites')} style={{ textDecoration: 'none' }}>
-            <Typography sx={{ fontSize: '0.8rem', color: cssVars.textMuted, '&:hover': { color: accent.cyan } }}>
+            <Typography sx={{ fontSize: '0.8rem', color: cssVars.textMuted, '&:hover': { color: cssVars.accentInk } }}>
               {t('viewAll')}
             </Typography>
           </Link>
@@ -115,13 +115,13 @@ export function LibraryHubClient({ allTracks }: Props) {
           id="library-playlists-heading"
           sx={{ mb: 2 }}
         >
-          <ListMusic size={18} style={{ color: accent.cyan }} aria-hidden />
+          <ListMusic size={18} style={{ color: cssVars.accentInk }} aria-hidden />
           <Typography variant="h6" sx={{ fontWeight: 600, color: cssVars.textPrimary }}>
             {tAuth('myPlaylists')}
           </Typography>
           <Box sx={{ flex: 1 }} />
           <Link href={appPath(locale, 'playlists')} style={{ textDecoration: 'none' }}>
-            <Typography sx={{ fontSize: '0.8rem', color: cssVars.textMuted, '&:hover': { color: accent.cyan } }}>
+            <Typography sx={{ fontSize: '0.8rem', color: cssVars.textMuted, '&:hover': { color: cssVars.accentInk } }}>
               {t('viewAll')}
             </Typography>
           </Link>

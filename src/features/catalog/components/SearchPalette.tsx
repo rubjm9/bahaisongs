@@ -11,7 +11,7 @@ import { SearchResultItem } from './SearchResultItem';
 import { useSearch } from '@/features/catalog/hooks/useSearch';
 import { useSearchHistory } from '../hooks/useSearchHistory';
 import { track } from '@/shared/lib/analytics/track';
-import { accent, cssVars, radii } from '@/shared/theme/tokens';
+import { cssVars, radii } from '@/shared/theme/tokens';
 import type { Locale } from '@/shared/lib/i18n/config';
 import { appPath, trackPath } from '@/shared/lib/seo/paths';
 
@@ -107,7 +107,7 @@ export function SearchPalette() {
     (query.trim().length > 0 || history.length > 0 || (!loading && visibleResults.length > 0));
 
   return (
-    <Box sx={{ position: 'relative' }}>
+    <Box sx={{ position: 'relative', width: '100%' }}>
       <SearchBox
         ref={boxRef}
         value={query}
@@ -236,7 +236,7 @@ function Hint({ eyebrow, title, body }: { eyebrow: string; title: string; body: 
     <Box sx={{ p: 2 }}>
       <Typography
         sx={{
-          color: accent.cyan,
+          color: cssVars.accentInk,
           textTransform: 'uppercase',
           fontSize: '0.65rem',
           fontWeight: 700,
@@ -288,6 +288,7 @@ function SearchHistory({
   onSelect: (query: string) => void;
   onClear: () => void;
 }) {
+  const t = useTranslations('search');
   return (
     <Box sx={{ p: 1 }}>
       <Stack
@@ -303,10 +304,11 @@ function SearchHistory({
             letterSpacing: '0.1em',
           }}
         >
-          Búsquedas recientes
+          {t('recent')}
         </Box>
         <IconButton
           size="small"
+          aria-label={t('clearHistory')}
           onClick={onClear}
           sx={{ color: cssVars.textMuted, '&:hover': { color: cssVars.textPrimary } }}
         >

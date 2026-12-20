@@ -54,7 +54,7 @@ export function PublicPlaylistCard({ playlist }: Props) {
               height: 40,
               borderRadius: `${radii.sm}px`,
               background: `${accent.cyan}14`,
-              color: accent.cyan,
+              color: cssVars.accentInk,
               flexShrink: 0,
             }}
           >

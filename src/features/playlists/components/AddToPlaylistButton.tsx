@@ -109,7 +109,7 @@ export function AddToPlaylistButton({ trackSlug }: Props) {
               }}
               sx={{
                 background: cssVars.accentElectric,
-                color: cssVars.textInverse,
+                color: cssVars.onAccent,
                 fontWeight: 600,
                 borderRadius: `${radii.md}px`,
                 textTransform: 'none',

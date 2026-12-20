@@ -31,7 +31,7 @@ export function ComingSoon({ title, phase, description, bullets }: Props) {
         {phase ? (
           <Typography
             sx={{
-              color: accent.cyan,
+              color: cssVars.accentInk,
               letterSpacing: '0.18em',
               textTransform: 'uppercase',
               fontSize: '0.7rem',

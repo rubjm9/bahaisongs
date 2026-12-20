@@ -6,7 +6,8 @@ import { useTranslations, useLocale } from 'next-intl';
 import { usePathname } from 'next/navigation';
 import { Box, Stack } from '@mui/material';
 import { Compass, Home, Library, Search, UserCircle } from 'lucide-react';
-import { accent, cssVars, radii } from '@/shared/theme/tokens';
+import { cssVars, radii } from '@/shared/theme/tokens';
+import { useSearchSheet } from '@/features/catalog/stores/searchSheetStore';
 import { MOBILE_NAV_HEIGHT } from './shellLayout';
 import type { Locale } from '@/shared/lib/i18n/config';
 import { appPath, isAppPathActive } from '@/shared/lib/seo/paths';
@@ -35,6 +36,8 @@ export function MobileBottomNav() {
   const pathname = usePathname() ?? appPath(locale);
   const [loginOpen, setLoginOpen] = useState(false);
   const { user, profile } = useUser();
+  const sheetOpen = useSearchSheet((s) => s.open);
+  const openSheet = useSearchSheet((s) => s.openSheet);
 
   return (
     <>
@@ -49,9 +52,9 @@ export function MobileBottomNav() {
           zIndex: 9,
           height: `calc(${MOBILE_NAV_HEIGHT} + env(safe-area-inset-bottom, 0px))`,
           paddingBottom: 'env(safe-area-inset-bottom, 0px)',
-          background: cssVars.bgGlass,
-          backdropFilter: 'blur(20px)',
-          WebkitBackdropFilter: 'blur(20px)',
+          background: cssVars.popoverBg,
+          backdropFilter: 'blur(24px) saturate(160%)',
+          WebkitBackdropFilter: 'blur(24px) saturate(160%)',
           borderTop: `1px solid ${cssVars.borderSubtle}`,
           display: { xs: 'flex', md: 'none' },
           alignItems: 'center',
@@ -59,25 +62,22 @@ export function MobileBottomNav() {
       >
         <Stack
           direction="row"
-          sx={{ width: '100%', height: MOBILE_NAV_HEIGHT, alignItems: 'center' }}
+          sx={{ width: '100%', height: MOBILE_NAV_HEIGHT, alignItems: 'stretch', px: 0.5 }}
         >
           {NAV_ITEMS.map((item) => {
             if (item.kind === 'search') {
-              const isActive = isAppPathActive(locale, 'discover', pathname);
               return (
-                <Link
+                <Box
                   key="search"
-                  href={appPath(locale, 'discover')}
-                  aria-label={tNav('discover')}
-                  aria-current={isActive ? 'page' : undefined}
-                  style={{ flex: 1, textDecoration: 'none' }}
+                  component="button"
+                  type="button"
+                  onClick={() => openSheet()}
+                  aria-haspopup="dialog"
+                  aria-expanded={sheetOpen}
+                  sx={navButtonSx}
                 >
-                  <NavItemContent
-                    Icon={item.Icon}
-                    label={tNav('discover')}
-                    isActive={isActive}
-                  />
-                </Link>
+                  <NavItemContent Icon={item.Icon} label={tNav('search')} isActive={sheetOpen} />
+                </Box>
               );
             }
 
@@ -86,33 +86,15 @@ export function MobileBottomNav() {
                 <Box
                   key="auth"
                   component="button"
+                  type="button"
                   onClick={() => { if (!user) setLoginOpen(true); }}
                   aria-label={user ? tAuth('profile') : tAuth('signIn')}
-                  sx={{
-                    flex: 1,
-                    background: 'transparent',
-                    border: 'none',
-                    cursor: 'pointer',
-                    padding: 0,
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: 0.25,
-                    paddingY: 0.5,
-                    borderRadius: `${radii.sm}px`,
-                    color: cssVars.textMuted,
-                  }}
+                  sx={navButtonSx}
                 >
                   {user ? (
                     <UserAvatar profile={profile} />
                   ) : (
-                    <>
-                      <item.Icon size={22} aria-hidden />
-                      <Box component="span" sx={{ fontSize: '0.72rem', fontWeight: 500, lineHeight: 1 }}>
-                        {tAuth('signIn')}
-                      </Box>
-                    </>
+                    <NavItemContent Icon={item.Icon} label={tAuth('signIn')} isActive={false} />
                   )}
                 </Box>
               );
@@ -126,7 +108,7 @@ export function MobileBottomNav() {
                 href={fullHref}
                 aria-label={tNav(item.labelKey)}
                 aria-current={isActive ? 'page' : undefined}
-                style={{ flex: 1, textDecoration: 'none' }}
+                style={{ flex: 1, textDecoration: 'none', display: 'flex' }}
               >
                 <NavItemContent
                   Icon={item.Icon}
@@ -143,33 +125,72 @@ export function MobileBottomNav() {
   );
 }
 
+const navButtonSx = {
+  flex: 1,
+  display: 'flex',
+  alignItems: 'stretch',
+  justifyContent: 'center',
+  background: 'transparent',
+  border: 'none',
+  cursor: 'pointer',
+  padding: 0,
+  fontFamily: 'inherit',
+  color: cssVars.textMuted,
+  WebkitTapHighlightColor: 'transparent',
+} as const;
+
 function NavItemContent({
   Icon,
   label,
   isActive,
 }: {
-  Icon: React.ComponentType<{ size?: number; 'aria-hidden'?: boolean }>;
+  Icon: React.ComponentType<{ size?: number; strokeWidth?: number; 'aria-hidden'?: boolean }>;
   label: string;
   isActive: boolean;
 }) {
   return (
     <Box
       sx={{
+        flex: 1,
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        paddingY: 0.5,
-        gap: 0.25,
-        borderRadius: `${radii.sm}px`,
-        color: isActive ? accent.cyan : cssVars.textMuted,
-        background: isActive ? cssVars.navActiveBg : 'transparent',
-        transition: 'color 160ms, background-color 160ms',
-        mx: 0.5,
+        gap: 0.5,
+        color: isActive ? cssVars.textPrimary : cssVars.textMuted,
+        transition: 'color 160ms',
+        '&:active .bs-nav-pill': { transform: 'scale(0.92)' },
       }}
     >
-      <Icon size={22} aria-hidden />
-      <Box component="span" sx={{ fontSize: '0.72rem', fontWeight: 500, lineHeight: 1 }}>
+      <Box
+        className="bs-nav-pill"
+        sx={{
+          display: 'grid',
+          placeItems: 'center',
+          width: 56,
+          height: 30,
+          borderRadius: `${radii.pill}px`,
+          color: isActive ? cssVars.accentInk : 'inherit',
+          background: isActive ? cssVars.navActiveBg : 'transparent',
+          boxShadow: isActive ? `inset 0 0 0 1px ${cssVars.borderStrong}` : 'none',
+          transition: 'background-color 200ms, transform 120ms',
+        }}
+      >
+        <Icon size={21} strokeWidth={isActive ? 2.4 : 2} aria-hidden />
+      </Box>
+      <Box
+        component="span"
+        sx={{
+          fontSize: '0.7rem',
+          fontWeight: isActive ? 700 : 500,
+          lineHeight: 1,
+          letterSpacing: '0.01em',
+          maxWidth: '100%',
+          overflow: 'hidden',
+          textOverflow: 'ellipsis',
+          whiteSpace: 'nowrap',
+        }}
+      >
         {label}
       </Box>
     </Box>

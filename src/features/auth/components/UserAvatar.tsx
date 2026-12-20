@@ -36,7 +36,7 @@ export function UserAvatar({ profile }: Props) {
           height: 36,
           cursor: 'pointer',
           background: cssVars.accentElectric,
-          color: cssVars.textInverse,
+          color: cssVars.onAccent,
           fontSize: '0.9rem',
           fontWeight: 700,
           border: `2px solid ${cssVars.borderStrong}`,

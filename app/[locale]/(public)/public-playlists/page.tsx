@@ -8,7 +8,7 @@ import type { Locale } from '@/shared/lib/i18n/config';
 import { appPath } from '@/shared/lib/seo/paths';
 import { languagesAlternates } from '@/shared/lib/seo/hreflang';
 import { SITE_URL } from '@/shared/lib/seo/site';
-import { accent, cssVars } from '@/shared/theme/tokens';
+import { cssVars } from '@/shared/theme/tokens';
 
 type Params = Promise<{ locale: string }>;
 
@@ -39,7 +39,7 @@ export default async function PublicPlaylistsPage({ params }: { params: Params }
       <Box>
         <Typography
           sx={{
-            color: accent.cyan,
+            color: cssVars.accentInk,
             fontSize: '0.7rem',
             fontWeight: 700,
             letterSpacing: '0.18em',

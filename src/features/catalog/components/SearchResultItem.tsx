@@ -115,12 +115,12 @@ export function SearchResultItem({
                 label={entry.language.toUpperCase()}
                 sx={{
                   background: cssVars.navActiveBg,
-                  color: accent.cyan,
+                  color: cssVars.accentInk,
                   border: `1px solid ${cssVars.borderSubtle}`,
                   fontSize: '0.65rem',
                   fontWeight: 600,
                   height: 22,
-                  '& .MuiChip-icon': { color: accent.cyan, ml: 0.5 },
+                  '& .MuiChip-icon': { color: cssVars.accentInk, ml: 0.5 },
                 }}
               />
             ) : (

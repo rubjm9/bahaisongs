@@ -21,7 +21,6 @@ import { useLocale, useTranslations } from 'next-intl';
 import { appPath, trackPath } from '@/shared/lib/seo/paths';
 import type { Locale } from '@/shared/lib/i18n/config';
 import { accent, cssVars, radii } from '@/shared/theme/tokens';
-import { GradientText } from '@/shared/ui/GradientText';
 import { mergeSx } from '@/shared/ui/sx';
 import { MOBILE_NAV_HEIGHT } from '@/shared/ui/shellLayout';
 import { LikeButton } from '@/features/favorites/components/LikeButton';
@@ -126,13 +125,15 @@ export function PlayerBar() {
           border: `1px solid ${cssVars.borderSubtle}`,
           backdropFilter: 'blur(24px) saturate(140%)',
           WebkitBackdropFilter: 'blur(24px) saturate(140%)',
-          borderRadius: `${radii.lg}px`,
-          paddingX: { xs: 1.5, md: 2 },
-          paddingY: { xs: 1, md: 1.25 },
+          borderRadius: { xs: `${radii.lg - 2}px`, md: `${radii.lg}px` },
+          position: 'relative',
+          paddingLeft: { xs: 1, md: 2 },
+          paddingRight: { xs: 0.75, md: 2 },
+          paddingY: { xs: 0.75, md: 1.25 },
           boxShadow: cssVars.shadowCard,
         }}
       >
-        {/* Timeline */}
+        {/* Timeline (desktop) — on mobile a hairline progress sits at the bottom edge */}
         <Slider
           aria-label={tPlayer('position')}
           value={Math.min(position, duration || position)}
@@ -144,8 +145,9 @@ export function PlayerBar() {
             if (typeof v === 'number') actions.seekTo(v);
           }}
           sx={{
+            display: { xs: 'none', md: 'block' },
             paddingY: 0,
-            color: accent.cyan,
+            color: cssVars.accentInk,
             height: 4,
             '& .MuiSlider-thumb': {
               width: 10,
@@ -162,8 +164,32 @@ export function PlayerBar() {
         />
 
         <Box
+          aria-hidden
           sx={{
-            mt: 0.5,
+            display: { xs: 'block', md: 'none' },
+            position: 'absolute',
+            left: 14,
+            right: 14,
+            bottom: 0,
+            height: 2,
+            borderRadius: 2,
+            background: cssVars.borderSubtle,
+            overflow: 'hidden',
+          }}
+        >
+          <Box
+            sx={{
+              height: '100%',
+              width: `${duration > 0 ? Math.min(100, (position / duration) * 100) : 0}%`,
+              background: `linear-gradient(90deg, ${accent.electric}, ${accent.cyan})`,
+              transition: 'width 240ms linear',
+            }}
+          />
+        </Box>
+
+        <Box
+          sx={{
+            mt: { xs: 0, md: 0.5 },
             display: 'grid',
             alignItems: 'center',
             gridTemplateColumns: {
@@ -177,13 +203,14 @@ export function PlayerBar() {
           <Stack
             direction="row"
             spacing={1.5}
-            sx={{ alignItems: 'center', minWidth: 0, gridColumn: '1', justifySelf: 'start' }}
+            // Stretch (not start) so long titles truncate instead of sliding under the controls.
+            sx={{ alignItems: 'center', minWidth: 0, gridColumn: '1', justifySelf: 'stretch' }}
           >
             <Box
               aria-hidden
               sx={{
-                width: 44,
-                height: 44,
+                width: { xs: 46, md: 44 },
+                height: { xs: 46, md: 44 },
                 flexShrink: 0,
                 borderRadius: `${radii.md}px`,
                 background: hasTrack
@@ -204,10 +231,10 @@ export function PlayerBar() {
                 <Shuffle size={20} strokeWidth={2} aria-hidden />
               )}
             </Box>
-            <Stack direction="row" spacing={0.5} sx={{ minWidth: 0, alignItems: 'center' }}>
+            <Stack direction="row" spacing={0.5} sx={{ minWidth: 0, flex: 1, alignItems: 'center' }}>
               {current ? (
                 <>
-                  <Box sx={{ minWidth: 0 }}>
+                  <Box sx={{ minWidth: 0, flex: 1 }}>
                     <Box
                       sx={{
                         fontWeight: 600,
@@ -221,7 +248,9 @@ export function PlayerBar() {
                         href={trackPath(current.slug)}
                         style={{ textDecoration: 'none' }}
                       >
-                        <GradientText variant="aurora">{current.title}</GradientText>
+                        <Box component="span" sx={{ color: cssVars.textPrimary }}>
+                          {current.title}
+                        </Box>
                       </Link>
                     </Box>
                     <Box
@@ -264,7 +293,7 @@ export function PlayerBar() {
                       textOverflow: 'ellipsis',
                     }}
                   >
-                    <GradientText variant="aurora">{tPlayer('idleTitle')}</GradientText>
+                    {tPlayer('idleTitle')}
                   </Box>
                   <Box
                     component="button"
@@ -282,11 +311,11 @@ export function PlayerBar() {
                       background: 'transparent',
                       textAlign: 'left',
                       cursor: randomLoading ? 'wait' : 'pointer',
-                      color: accent.cyan,
-                      fontSize: '0.75rem',
-                      fontWeight: 500,
+                      color: cssVars.accentInk,
+                      fontSize: { xs: '0.8rem', md: '0.75rem' },
+                      fontWeight: 600,
                       lineHeight: 1.4,
-                      whiteSpace: { xs: 'normal', sm: 'nowrap' },
+                      whiteSpace: 'nowrap',
                       overflow: 'hidden',
                       textOverflow: 'ellipsis',
                       '&:hover': randomLoading ? undefined : { textDecoration: 'underline' },
@@ -327,22 +356,22 @@ export function PlayerBar() {
               <SkipBack size={18} className="bs-flip-rtl" />
             </PlayerControl>
             <PlayerControl
-              aria-label={isPlaying ? tPlayer('pause') : tPlayer('play')}
-              onClick={() => actions.togglePlayPause()}
-              disabled={!hasTrack || !playable}
+              aria-label={
+                !hasTrack ? tPlayer('idleRandomCta') : isPlaying ? tPlayer('pause') : tPlayer('play')
+              }
+              onClick={() => (hasTrack ? actions.togglePlayPause() : void onPlayRandom())}
+              disabled={hasTrack ? !playable : randomLoading}
               sx={{
                 background: `linear-gradient(135deg, ${accent.electric} 0%, ${accent.cyan} 100%)`,
-                color: cssVars.textInverse,
+                color: cssVars.onAccent,
                 width: 40,
                 height: 40,
                 boxShadow: '0 0 16px rgba(79,209,255,0.32)',
-                '&:hover': hasTrack
-                  ? { transform: 'scale(1.06)', boxShadow: '0 0 24px rgba(79,209,255,0.48)' }
-                  : {},
-                '&.Mui-disabled': { color: cssVars.textInverse, opacity: 0.4 },
+                '&:hover': { transform: 'scale(1.06)', boxShadow: '0 0 24px rgba(79,209,255,0.48)' },
+                '&.Mui-disabled': { color: cssVars.onAccent, opacity: 0.4 },
               }}
             >
-              {isLoading ? (
+              {isLoading || randomLoading ? (
                 <Loader2 size={18} className="bs-spin" />
               ) : isPlaying ? (
                 <Pause size={18} fill="currentColor" />
@@ -402,7 +431,7 @@ export function PlayerBar() {
               size="small"
               aria-label={tPlayer('volume')}
               sx={{
-                color: accent.cyan,
+                color: cssVars.accentInk,
                 '& .MuiSlider-rail': { opacity: 0.3 },
               }}
             />
@@ -423,23 +452,27 @@ export function PlayerBar() {
               aria-label={tPlayer('previous')}
               onClick={() => actions.prev()}
               disabled={!hasTrack}
-              sx={{ width: 32, height: 32 }}
+              sx={{ width: 44, height: 44, display: hasTrack ? 'inline-flex' : 'none' }}
             >
-              <SkipBack size={15} className="bs-flip-rtl" />
+              <SkipBack size={18} className="bs-flip-rtl" />
             </PlayerControl>
             <PlayerControl
-              aria-label={isPlaying ? tPlayer('pause') : tPlayer('play')}
-              onClick={() => actions.togglePlayPause()}
-              disabled={!hasTrack || !playable}
+              aria-label={
+                !hasTrack ? tPlayer('idleRandomCta') : isPlaying ? tPlayer('pause') : tPlayer('play')
+              }
+              onClick={() => (hasTrack ? actions.togglePlayPause() : void onPlayRandom())}
+              disabled={hasTrack ? !playable : randomLoading}
               sx={{
                 background: `linear-gradient(135deg, ${accent.electric} 0%, ${accent.cyan} 100%)`,
-                color: cssVars.textInverse,
-                width: 40,
-                height: 40,
-                '&.Mui-disabled': { color: cssVars.textInverse, opacity: 0.4 },
+                color: cssVars.onAccent,
+                width: 44,
+                height: 44,
+                mx: 0.25,
+                boxShadow: `0 6px 18px -6px ${accent.electric}`,
+                '&.Mui-disabled': { color: cssVars.onAccent, opacity: 0.4 },
               }}
             >
-              {isLoading ? (
+              {isLoading || randomLoading ? (
                 <Loader2 size={18} className="bs-spin" />
               ) : isPlaying ? (
                 <Pause size={18} fill="currentColor" />
@@ -451,9 +484,9 @@ export function PlayerBar() {
               aria-label={tPlayer('next')}
               onClick={() => actions.next()}
               disabled={!hasTrack}
-              sx={{ width: 32, height: 32 }}
+              sx={{ width: 44, height: 44, display: hasTrack ? 'inline-flex' : 'none' }}
             >
-              <SkipForward size={15} className="bs-flip-rtl" />
+              <SkipForward size={18} className="bs-flip-rtl" />
             </PlayerControl>
           </Stack>
         </Box>

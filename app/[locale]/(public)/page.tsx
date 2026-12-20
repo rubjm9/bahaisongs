@@ -3,6 +3,8 @@ import { setRequestLocale, getTranslations } from 'next-intl/server';
 import type { Metadata } from 'next';
 import { HeroAtmosphere } from '@/features/home/components/HeroAtmosphere';
 import { TrackSection } from '@/features/catalog/components/TrackSection';
+import { ScrollReveal } from '@/shared/ui/motion/ScrollReveal';
+import { categoryLabel } from '@/features/catalog/lib/category-labels';
 import {
   getAllTracks,
   getRecentTracks,
@@ -37,6 +39,12 @@ export default async function HomePage({ params }: { params: Params }) {
   setRequestLocale(locale);
   const t = await getTranslations('home');
   const tSections = await getTranslations('sections');
+  const tNav = await getTranslations('nav');
+  const loc = locale as Locale;
+  const quickLinks = ['con-acordes', 'con-audio', 'oracion', 'tranquila'].map((slug) => ({
+    href: appPath(loc, `category/${slug}`),
+    label: categoryLabel(slug, loc),
+  }));
 
   const [allTracks, trending, recent, withChords, prayers, calm] = await Promise.all([
     getAllTracks(),
@@ -48,7 +56,8 @@ export default async function HomePage({ params }: { params: Params }) {
   ]);
 
   return (
-    <Stack spacing={{ xs: 6, md: 8 }} sx={{ maxWidth: 1100, mx: 'auto' }}>
+    <ScrollReveal sx={{ maxWidth: 1180, mx: 'auto' }}>
+    <Stack spacing={{ xs: 6, md: 9 }}>
       <HeroAtmosphere
         eyebrow={t('heroEyebrow')}
         title={t('heroTitle')}
@@ -59,6 +68,9 @@ export default async function HomePage({ params }: { params: Params }) {
         ctaSuggestHref={appPath(locale as Locale, 'suggest')}
         heroStatCount={allTracks.length}
         heroStatLabel={t('heroStatLabel')}
+        searchLabel={tNav('search')}
+        searchPlaceholder={t('heroSearch')}
+        quickLinks={quickLinks}
       />
 
       <TrackSection
@@ -109,5 +121,6 @@ export default async function HomePage({ params }: { params: Params }) {
         seeAllLabel={tSections('seeAll')}
       />
     </Stack>
+    </ScrollReveal>
   );
 }

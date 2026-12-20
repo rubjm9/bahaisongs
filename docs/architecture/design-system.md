@@ -35,7 +35,7 @@ All visual primitives derive from `src/shared/theme/tokens.ts`. The MUI theme (`
 | Background — elevated | `cssVars.bgElevated`  | `#FFFFFF`                |
 | Background — glass    | `cssVars.bgGlass`     | `rgba(255,255,255,0.72)` |
 | Text — primary        | `cssVars.textPrimary` | `#0D1F3C`                |
-| Text — muted          | `cssVars.textMuted`   | `#5A7399`                |
+| Text — muted          | `cssVars.textMuted`   | `#4D6890` (AA 5.1:1)     |
 
 ## Accent (both modes)
 
@@ -45,6 +45,16 @@ All visual primitives derive from `src/shared/theme/tokens.ts`. The MUI theme (`
 | Accent — cyan     | `accent.cyan`     | `#4FD1FF` |
 | Accent — glow     | `accent.glow`     | `#6EA8FE` |
 | Accent — indigo   | `accent.indigo`   | `#6366F1` |
+
+## Accent for text & on-accent (both modes)
+
+Cyan `#4FD1FF` is only 1.6:1 on the light background, so **never use `accent.*` as a text colour**.
+
+| Role                       | Token               | Dark      | Light     |
+| -------------------------- | ------------------- | --------- | --------- |
+| Accent text / small icons  | `cssVars.accentInk` | `#4FD1FF` | `#0B6BCB` |
+| Text on electric/cyan fill | `cssVars.onAccent`  | `#04101F` | `#04101F` |
+| Headline accent gradient   | `--bs-ink-gradient` (`<GradientText variant="electric">`) | electric→cyan | deep electric |
 
 ## Gradients
 
@@ -96,6 +106,25 @@ Defined in `tokens.motion`. Durations: `fast 160ms`, `base 240ms`, `slow 420ms`.
 | `AppShell`  | Sidebar + MobileNav + TopBar + content + PlayerBar + fixed atmosphere. |
 | `TopBar`    | Search + ThemeSwitcher + LocaleSwitcher + auth placeholder.            |
 | `PlayerBar` | Persistent footer; single global `<audio>`.                            |
+
+## Motion (GSAP)
+
+`gsap` + `@gsap/react` are registered once in `src/shared/ui/motion/gsap.ts`. Every animation runs inside
+`gsap.matchMedia()` gated by `MOTION_OK` (`prefers-reduced-motion: no-preference`); content is always
+server-rendered visible.
+
+- `HeroAtmosphere` — word-mask headline reveal, staggered search/chips/CTAs, orbit rings with scroll parallax.
+- `ScrollReveal` — wraps a page; animates each `[data-reveal]` section (heading, then its `role="region"` items) once on enter.
+
+## Mobile UX patterns
+
+- **Search**: the topbar shows a full-width pill on phones that opens `MobileSearchSheet` (full-screen,
+  17px input — no iOS zoom — recent searches, category shortcuts, live results). The bottom-nav "Buscar"
+  tab and the home hero field open the same sheet (`useSearchSheet` store).
+- **Touch targets**: ≥ 44px for every control in the player, nav and search.
+- **Mini player**: 64px; hairline progress on the bottom edge; idle play button plays a random song.
+- **Shelves**: `ShelfScroller` — snap scroll, edge fades, desktop arrows, deliberate next-column peek on phones.
+- **Floating WhatsApp button**: desktop everywhere; on phones only on song pages; its hint bubble is transient.
 
 ## Rules
 

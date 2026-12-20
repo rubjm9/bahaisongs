@@ -44,7 +44,8 @@
     "createPlaylist": "Lista létrehozása",
     "viewAllPlaylists": "Összes megtekintése",
     "collapseMenu": "Menü összecsukása",
-    "expandMenu": "Menü kinyitása"
+    "expandMenu": "Menü kinyitása",
+    "search": "Keresés"
   },
   "home": {
     "heroEyebrow": "Bahá'í zene · Dalszövegek · Akkordok",
@@ -52,7 +53,8 @@
     "heroSubtitle": "Keresd meg a dalt és oszd meg a csoportoddal, hogy együtt énekeljetek vagy játsszatok, vagy hallgasd meg, hogy megtanuld. Hiányzik egy dal? Küldd el nekünk, hogy bővíthessük a katalógust.",
     "cta": "Katalógus felfedezése",
     "ctaSuggest": "Dal ajánlása",
-    "heroStatLabel": "dal elérhető"
+    "heroStatLabel": "dal elérhető",
+    "heroSearch": "Melyik dalt szeretnéd énekelni?"
   },
   "sections": {
     "catalogSize": "{count} dal a katalógusban",
@@ -101,7 +103,9 @@
     "noAudioHint": "Ehhez a dalhoz még nincs hang a katalógusban.",
     "playReady": "Dal lejátszása",
     "playReadyHint": "Koppints a meghallgatáshoz. A vezérlők alul jelennek meg.",
-    "lyricsTitle": "Dalszöveg"
+    "lyricsTitle": "Dalszöveg",
+    "playShort": "Lejátszás",
+    "lyricsOnly": "Csak dalszöveg"
   },
   "artist": {
     "eyebrow": "Előadó",
@@ -186,7 +190,13 @@
         "withAudio": "Csak hangfájllal rendelkező dalok"
       }
     },
-    "loading": "Katalógus betöltése…"
+    "loading": "Katalógus betöltése…",
+    "mobileTrigger": "Dalok, dalszövegek keresése…",
+    "close": "Keresés bezárása",
+    "recent": "Legutóbbi keresések",
+    "clearHistory": "Törlés",
+    "browse": "Böngészés kategória szerint",
+    "clear": "Szöveg törlése"
   },
   "common": {
     "loading": "Betöltés…",
@@ -194,7 +204,9 @@
     "retry": "Újrapróbálás",
     "previous": "Előző",
     "next": "Következő",
-    "skipToContent": "Ugrás a tartalomra"
+    "skipToContent": "Ugrás a tartalomra",
+    "scrollPrev": "Görgetés balra",
+    "scrollNext": "Görgetés jobbra"
   },
   "auth": {
     "signIn": "Bejelentkezés",

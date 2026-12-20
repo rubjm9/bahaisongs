@@ -4,7 +4,6 @@ import { createTheme } from '@mui/material/styles';
 import {
   accent,
   getSemanticPalette,
-  getShadows,
   radii,
   typography,
   type ThemeMode,
@@ -12,7 +11,6 @@ import {
 
 export function createBsTheme(mode: ThemeMode, direction: 'ltr' | 'rtl' = 'ltr') {
   const semantic = getSemanticPalette(mode);
-  const shadows = getShadows(mode);
   const isRtl = direction === 'rtl';
   const bodyFont = isRtl ? typography.fontFamily.rtl : typography.fontFamily.body;
   const displayFont = isRtl ? typography.fontFamily.rtl : typography.fontFamily.display;
@@ -57,7 +55,8 @@ export function createBsTheme(mode: ThemeMode, direction: 'ltr' | 'rtl' = 'ltr')
           root: {
             borderRadius: radii.pill,
             boxShadow: 'none',
-            '&:hover': { boxShadow: shadows.glow },
+            // CSS var (not the mode-specific value) so SSR and client class names match.
+            '&:hover': { boxShadow: 'var(--bs-shadow-glow)' },
           },
         },
       },

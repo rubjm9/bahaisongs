@@ -2,7 +2,7 @@ import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { Stack, Typography, Box, Chip } from '@mui/material';
 import { GradientText } from '@/shared/ui/GradientText';
 import { GlassPanel } from '@/shared/ui/GlassPanel';
-import { accent, cssVars } from '@/shared/theme/tokens';
+import { cssVars } from '@/shared/theme/tokens';
 import { PlaylistEditorWrapper } from '@/features/playlists/components/PlaylistEditorWrapper';
 import { PlaylistShareButton } from '@/features/playlists/components/PlaylistShareButton';
 import { supabaseEnabled } from '@/shared/lib/supabase/env';
@@ -80,7 +80,7 @@ export default async function PlaylistPage({ params }: { params: Params }) {
       <Box>
         <Typography
           sx={{
-            color: accent.cyan,
+            color: cssVars.accentInk,
             fontSize: '0.7rem',
             fontWeight: 700,
             letterSpacing: '0.18em',

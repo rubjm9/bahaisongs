@@ -75,7 +75,7 @@ export function PlayButton({
           background: playable
             ? `linear-gradient(135deg, ${accent.electric} 0%, ${accent.cyan} 100%)`
             : cssVars.bgElevated,
-          color: playable ? cssVars.textInverse : cssVars.textMuted,
+          color: playable ? cssVars.onAccent : cssVars.textMuted,
           width: size,
           height: size,
           boxShadow: playable ? cssVars.shadowGlow : 'none',

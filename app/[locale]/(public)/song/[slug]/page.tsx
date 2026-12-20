@@ -91,7 +91,7 @@ export default async function SongPage({ params }: { params: Params }) {
           display: { xs: 'flex', lg: 'grid' },
           flexDirection: 'column',
           gridTemplateColumns: { lg: '2fr 3fr' },
-          gap: { xs: 4, lg: 6 },
+          gap: { xs: 3.5, lg: 5 },
           alignItems: 'start',
         }}
       >
@@ -101,8 +101,8 @@ export default async function SongPage({ params }: { params: Params }) {
           <Box>
             <Typography
               sx={{
-                color: accent.cyan,
-                fontSize: '0.7rem',
+                color: cssVars.accentInk,
+                fontSize: '0.72rem',
                 fontWeight: 700,
                 letterSpacing: '0.18em',
                 textTransform: 'uppercase',
@@ -114,9 +114,10 @@ export default async function SongPage({ params }: { params: Params }) {
             <Typography
               variant="h1"
               sx={{
-                fontSize: 'clamp(2rem, 3vw + 0.5rem, 3.5rem)',
+                fontSize: { xs: 'clamp(1.75rem, 7.5vw, 2.4rem)', lg: 'clamp(2.25rem, 2.4vw + 0.6rem, 3.1rem)' },
                 fontWeight: 700,
-                lineHeight: 1.1,
+                lineHeight: 1.06,
+                letterSpacing: '-0.03em',
               }}
             >
               <GradientText variant="aurora">{track.title}</GradientText>
@@ -131,7 +132,7 @@ export default async function SongPage({ params }: { params: Params }) {
               </Link>
             </Box>
 
-            <Stack direction="row" spacing={1} sx={{ mt: 2, flexWrap: 'wrap', gap: 1 }}>
+            <Stack direction="row" useFlexGap sx={{ mt: 2, flexWrap: 'wrap', gap: 1, alignItems: 'center' }}>
               <Chip
                 label={track.language.toUpperCase()}
                 sx={chipSx({ filled: false, accent: cssVars.textMuted })}
@@ -157,7 +158,7 @@ export default async function SongPage({ params }: { params: Params }) {
                   <Link
                     key={c}
                     href={`/${locale}/category/${c}`}
-                    style={{ textDecoration: 'none' }}
+                    style={{ textDecoration: 'none', display: 'inline-flex' }}
                   >
                     <Chip
                       label={categoryLabel(c, loc)}
@@ -170,19 +171,27 @@ export default async function SongPage({ params }: { params: Params }) {
 
           {/* Player panel — artwork thumbnail + controls */}
           {track.hasAudio ? (
-            <GlassPanel sx={{ paddingX: 2.5, paddingY: 2 }}>
-              <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
-                <TrackPlaceholder
-                  title={track.title}
-                  size={64}
-                  sx={{ flexShrink: 0, borderRadius: `${radii.md}px` }}
+            <GlassPanel
+              sx={{
+                paddingX: { xs: 1.5, sm: 2 },
+                paddingY: 1.5,
+                borderRadius: `${radii.xl}px`,
+                background: `linear-gradient(120deg, ${accent.electric}22 0%, transparent 60%), ${cssVars.bgGlass}`,
+                borderColor: cssVars.borderStrong,
+              }}
+            >
+              <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
+                <PlayButton
+                  track={playable}
+                  size={60}
+                  ariaLabel={`Reproducir ${track.title}`}
+                  sx={{ flexShrink: 0, boxShadow: `0 10px 28px -8px ${accent.electric}` }}
                 />
-                <PlayButton track={playable} size={48} ariaLabel={`Reproducir ${track.title}`} />
                 <Box sx={{ minWidth: 0, flex: 1 }}>
-                  <Box sx={{ color: cssVars.textPrimary, fontWeight: 600, fontSize: '0.9rem' }}>
+                  <Box sx={{ color: cssVars.textPrimary, fontWeight: 700, fontSize: { xs: '1rem', sm: '1.05rem' }, lineHeight: 1.25 }}>
                     {t('playReady')}
                   </Box>
-                  <Box sx={{ color: cssVars.textMuted, fontSize: '0.78rem' }}>
+                  <Box sx={{ display: { xs: 'none', sm: 'block' }, color: cssVars.textMuted, fontSize: '0.82rem', mt: 0.25, lineHeight: 1.4 }}>
                     {t('playReadyHint')}
                   </Box>
                 </Box>
@@ -191,18 +200,18 @@ export default async function SongPage({ params }: { params: Params }) {
               </Stack>
             </GlassPanel>
           ) : (
-            <GlassPanel sx={{ paddingX: 2.5, paddingY: 2 }}>
-              <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
+            <GlassPanel sx={{ paddingX: { xs: 1.5, sm: 2 }, paddingY: 1.5, borderRadius: `${radii.xl}px` }}>
+              <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
                 <TrackPlaceholder
                   title={track.title}
-                  size={64}
+                  size={52}
                   sx={{ flexShrink: 0, borderRadius: `${radii.md}px` }}
                 />
                 <Box sx={{ minWidth: 0, flex: 1 }}>
-                  <Box sx={{ color: cssVars.textPrimary, fontWeight: 600, fontSize: '0.9rem' }}>
+                  <Box sx={{ color: cssVars.textPrimary, fontWeight: 700, fontSize: '1rem', lineHeight: 1.25 }}>
                     {t('noAudio')}
                   </Box>
-                  <Box sx={{ color: cssVars.textMuted, fontSize: '0.78rem' }}>
+                  <Box sx={{ color: cssVars.textMuted, fontSize: '0.82rem', mt: 0.25, lineHeight: 1.4 }}>
                     {t('noAudioHint')}
                   </Box>
                 </Box>
@@ -214,11 +223,19 @@ export default async function SongPage({ params }: { params: Params }) {
         </Stack>
 
         {/* Right column — lyrics */}
-        <Box>
+        <Box
+          sx={{
+            p: { lg: 4 },
+            borderRadius: { lg: `${radii.xl}px` },
+            border: { lg: `1px solid ${cssVars.borderSubtle}` },
+            background: { lg: cssVars.bgGlass },
+            backdropFilter: { lg: 'blur(16px)' },
+          }}
+        >
           <Typography
             sx={{
-              color: accent.cyan,
-              fontSize: '0.7rem',
+              color: cssVars.accentInk,
+              fontSize: '0.72rem',
               fontWeight: 700,
               letterSpacing: '0.18em',
               textTransform: 'uppercase',
@@ -267,20 +284,21 @@ interface ChipStyleOpts {
   link?: boolean;
 }
 
-function chipSx({ filled, accent, link = false }: ChipStyleOpts) {
+function chipSx({ filled, accent: _accent, link = false }: ChipStyleOpts) {
+  // Text uses accentInk (AA in light and dark); the hue tint stays decorative.
   return {
-    height: 24,
-    fontSize: '0.7rem',
+    height: 28,
+    fontSize: '0.72rem',
     fontWeight: 600,
-    letterSpacing: '0.04em',
-    color: accent,
-    background: filled ? `${accent}1a` : cssVars.hoverSubtle,
-    border: `1px solid ${cssVars.borderSubtle}`,
-    '& .MuiChip-icon': { color: accent },
+    letterSpacing: '0.03em',
+    color: filled || link ? cssVars.accentInk : cssVars.textMuted,
+    background: filled ? cssVars.navActiveBg : cssVars.hoverSubtle,
+    border: `1px solid ${filled ? cssVars.borderStrong : cssVars.borderSubtle}`,
+    '& .MuiChip-icon': { color: cssVars.accentInk },
     ...(link
       ? {
           cursor: 'pointer',
-          '&:hover': { background: cssVars.navActiveBg },
+          '&:hover': { background: cssVars.navActiveBg, borderColor: cssVars.borderStrong },
         }
       : {}),
   };

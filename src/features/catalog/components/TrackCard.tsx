@@ -147,7 +147,7 @@ export function TrackCard({ track, locale: _locale, queue, queueIndex, playSourc
                 <Box
                   aria-hidden
                   title="Audio disponible"
-                  sx={{ display: 'inline-flex', color: accent.cyan }}
+                  sx={{ display: 'inline-flex', color: cssVars.accentInk }}
                 >
                   <Music size={12} />
                 </Box>
@@ -156,7 +156,7 @@ export function TrackCard({ track, locale: _locale, queue, queueIndex, playSourc
                 <Box
                   aria-hidden
                   title="Acordes disponibles"
-                  sx={{ display: 'inline-flex', color: accent.glow }}
+                  sx={{ display: 'inline-flex', color: cssVars.accentInk }}
                 >
                   <BookOpen size={12} />
                 </Box>

@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import { Box, Stack, Button, IconButton, Tooltip, Slider, Typography } from '@mui/material';
 import { Music2, ChevronUp, ChevronDown, Play, Pause, Maximize2, Plus, Minus, Radio } from 'lucide-react';
 import { parseLyrics, parseChordProLyrics, isChordProFormat } from '../lib/chordParser';
@@ -31,6 +32,7 @@ function findActiveLineIndex(lines: SyncedLyricLine[], time: number): number {
 }
 
 export function LyricsViewer({ lyrics, lyricsChordPro, syncedLyrics, hasChords, trackSlug, locale }: Props) {
+  const tSong = useTranslations('song');
   const [showChords, setShowChords] = useState(false);
   const [followPlayback, setFollowPlayback] = useState(Boolean(syncedLyrics?.length));
   const [transpose, setTranspose] = useState(0);
@@ -135,6 +137,8 @@ export function LyricsViewer({ lyrics, lyricsChordPro, syncedLyrics, hasChords, 
 
   const toolbarBtnSx = {
     color: cssVars.textMuted,
+    minWidth: 36,
+    minHeight: 36,
     '&:hover': { color: cssVars.textPrimary, background: cssVars.hoverSubtle },
     borderRadius: `${radii.sm}px`,
   };
@@ -146,16 +150,27 @@ export function LyricsViewer({ lyrics, lyricsChordPro, syncedLyrics, hasChords, 
         direction="row"
         spacing={0.5}
         sx={{
-          mb: 2,
-          flexWrap: 'wrap',
+          // Sticky under the header: chords / size stay reachable while reading.
+          position: 'sticky',
+          top: { xs: 76, md: 88 },
+          zIndex: 3,
+          mb: 2.5,
+          // One swipeable row on phones instead of a wrapped, two-line toolbar.
+          flexWrap: { xs: 'nowrap', md: 'wrap' },
+          overflowX: { xs: 'auto', md: 'visible' },
+          scrollbarWidth: 'none',
+          '&::-webkit-scrollbar': { display: 'none' },
+          '& > *': { flexShrink: 0 },
           gap: 0.5,
           alignItems: 'center',
-          background: cssVars.bgGlass,
+          background: cssVars.popoverBg,
           border: `1px solid ${cssVars.borderSubtle}`,
-          borderRadius: `${radii.md}px`,
-          px: 1.5,
-          py: 0.75,
-          backdropFilter: 'blur(8px)',
+          borderRadius: `${radii.lg}px`,
+          boxShadow: cssVars.shadowCard,
+          px: 1,
+          py: 0.5,
+          backdropFilter: 'blur(16px) saturate(140%)',
+          WebkitBackdropFilter: 'blur(16px) saturate(140%)',
         }}
       >
         {/* Toggle chords */}
@@ -172,11 +187,16 @@ export function LyricsViewer({ lyrics, lyricsChordPro, syncedLyrics, hasChords, 
               fontSize: '0.75rem',
               fontWeight: 600,
               px: 1,
-              color: showChords ? accent.glow : cssVars.textMuted,
+              color: showChords ? cssVars.accentInk : cssVars.textMuted,
               background: showChords ? `${accent.glow}18` : 'transparent',
             }}
           >
-            Mostrar/ocultar acordes
+            <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>
+              Mostrar/ocultar acordes
+            </Box>
+            <Box component="span" sx={{ display: { xs: 'inline', sm: 'none' } }}>
+              {tSong('hasChords')}
+            </Box>
           </Button>
         ) : null}
 
@@ -193,7 +213,7 @@ export function LyricsViewer({ lyrics, lyricsChordPro, syncedLyrics, hasChords, 
               fontSize: '0.75rem',
               fontWeight: 600,
               px: 1,
-              color: followPlayback ? accent.glow : cssVars.textMuted,
+              color: followPlayback ? cssVars.accentInk : cssVars.textMuted,
               background: followPlayback ? `${accent.glow}18` : 'transparent',
             }}
           >
@@ -227,7 +247,7 @@ export function LyricsViewer({ lyrics, lyricsChordPro, syncedLyrics, hasChords, 
                 sx={{
                   fontSize: '0.72rem',
                   fontWeight: 700,
-                  color: transpose !== 0 ? accent.glow : cssVars.textMuted,
+                  color: transpose !== 0 ? cssVars.accentInk : cssVars.textMuted,
                   minWidth: 24,
                   textAlign: 'center',
                   fontFamily: 'monospace',
@@ -285,7 +305,7 @@ export function LyricsViewer({ lyrics, lyricsChordPro, syncedLyrics, hasChords, 
                 sx={{
                   fontSize: '0.72rem',
                   fontWeight: 700,
-                  color: capo !== 0 ? accent.glow : cssVars.textMuted,
+                  color: capo !== 0 ? cssVars.accentInk : cssVars.textMuted,
                   minWidth: 16,
                   textAlign: 'center',
                   fontFamily: 'monospace',
@@ -365,7 +385,7 @@ export function LyricsViewer({ lyrics, lyricsChordPro, syncedLyrics, hasChords, 
             onClick={() => setAutoscroll((v) => !v)}
             sx={{
               ...toolbarBtnSx,
-              color: autoscroll ? accent.cyan : cssVars.textMuted,
+              color: autoscroll ? cssVars.accentInk : cssVars.textMuted,
               background: autoscroll ? `${accent.cyan}18` : 'transparent',
               ...(autoscroll
                 ? {
@@ -398,7 +418,7 @@ export function LyricsViewer({ lyrics, lyricsChordPro, syncedLyrics, hasChords, 
               max={80}
               onChange={(_, v) => setAutoscrollSpeed(v as number)}
               sx={{
-                color: accent.cyan,
+                color: cssVars.accentInk,
                 '& .MuiSlider-thumb': { width: 12, height: 12 },
               }}
             />
@@ -426,15 +446,11 @@ export function LyricsViewer({ lyrics, lyricsChordPro, syncedLyrics, hasChords, 
         ref={containerRef}
         sx={{
           fontFamily: 'var(--bs-font-sans)',
-          fontSize: `${fontSize / 100}em`,
-          lineHeight: 1.75,
-          // Mobile: contain within the viewport so the page isn't absurdly long.
-          // Desktop: let lyrics flow to natural height — the page scroll handles it,
-          // avoiding a scroll-within-scroll anti-pattern in the 2-column layout.
-          maxHeight: { xs: '70vh', md: 'none' },
-          overflowY: { xs: 'auto', md: 'visible' },
-          scrollbarWidth: 'thin',
-          scrollbarColor: `${cssVars.borderSubtle} transparent`,
+          // Reading size: comfortable at arm's length (phone on a music stand, group singing).
+          fontSize: { xs: `${(1.125 * fontSize) / 100}rem`, md: `${(1.2 * fontSize) / 100}rem` },
+          lineHeight: 1.8,
+          color: cssVars.textPrimary,
+          // Lyrics flow with the page on every breakpoint — no scroll-within-scroll.
         }}
       >
         {canFollow && followPlayback ? (
