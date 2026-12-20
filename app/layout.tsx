@@ -5,7 +5,7 @@ import { GoogleAnalyticsPageViews } from '@/shared/lib/analytics/GoogleAnalytics
 import { GoogleAnalyticsConsentScript } from '@/shared/lib/analytics/GoogleAnalyticsScripts';
 import { GoogleAnalyticsLoader } from '@/shared/lib/analytics/GoogleAnalyticsLoader';
 import { CookieConsent } from '@/shared/ui/CookieConsent';
-import { inter, outfit, notoSansArabic, notoSansSc, notoSansDevanagari } from '@/shared/theme/fonts';
+import { inter, outfit, notoSansArabic, notoSansDevanagari } from '@/shared/theme/fonts';
 import { THEME_COOKIE_NAME, THEME_STORAGE_KEY } from '@/shared/theme/themeStorage';
 import { SITE_URL } from '@/shared/lib/seo/site';
 import { defaultLocale, localeDirection, locales } from '@/shared/lib/i18n/config';
@@ -76,7 +76,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang={locale}
       dir={dir}
-      className={`${inter.variable} ${outfit.variable} ${notoSansArabic.variable} ${notoSansSc.variable} ${notoSansDevanagari.variable}`}
+      className={`${inter.variable} ${outfit.variable} ${notoSansArabic.variable} ${notoSansDevanagari.variable}`}
       suppressHydrationWarning
     >
       <head>

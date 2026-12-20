@@ -1,4 +1,4 @@
-import { Inter, Outfit, Noto_Sans_Arabic, Noto_Sans_SC, Noto_Sans_Devanagari } from 'next/font/google';
+import { Inter, Outfit, Noto_Sans_Arabic, Noto_Sans_Devanagari } from 'next/font/google';
 
 export const inter = Inter({
   subsets: ['latin', 'latin-ext', 'cyrillic'],
@@ -20,14 +20,6 @@ export const notoSansArabic = Noto_Sans_Arabic({
   display: 'swap',
   variable: '--bs-font-arabic',
   weight: ['300', '400', '500', '600', '700'],
-});
-
-/** Simplified Chinese UI. Applied via `--bs-font-cjk` when lang=zh. */
-export const notoSansSc = Noto_Sans_SC({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--bs-font-cjk',
-  weight: ['300', '400', '500', '700'],
 });
 
 /** Hindi (Devanagari) UI. Applied via `--bs-font-devanagari` when lang=hi. */
