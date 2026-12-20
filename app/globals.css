@@ -40,9 +40,10 @@
 
   html[lang='zh'] body {
     font-family:
-      var(--bs-font-cjk),
       var(--bs-font-sans),
       'Noto Sans SC',
+      'PingFang SC',
+      'Microsoft YaHei',
       system-ui,
       sans-serif;
   }
